@@ -110,7 +110,7 @@ export const Standings = ({ entrants, updatedAt, timeZone }: StandingsProps) => 
   return (
     <section className="section section--divided" aria-label="Where we stand" id="standings">
       <div className="section__head">
-        <p className="eyebrow">Coastal Qualifier Leaderboard</p>
+        <p className="eyebrow">Championship Leaderboard</p>
         <h2>Where We Stand</h2>
         <p>
           Place within each division, best first.

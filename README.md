@@ -22,13 +22,14 @@ Edit it on github.com, commit, and the change is live once the deploy finishes.
 ## The roster and leaderboard places
 
 The roster is **not** edited by hand. It comes from the Competition Corner leaderboard
-for the Coastal Qualifier (event `21880`): every team or individual whose affiliate looks
-like "12th State" is listed, with their division, overall place, points and rank on each
-workout.
+for the Charleston Championship (event `22915`): every team or individual whose affiliate
+looks like "12th State" is listed, with their division, overall place, points and rank on
+each workout. Until December 2026 it read the Coastal Qualifier (event `21880`); switch
+`eventId` back to see those results.
 
 `npm run standings` reads the leaderboard and writes `public/data/standings.json`
 (gitignored). The deploy workflow runs it before every build, and a cron re-deploys
-**hourly at :10 past during October and November**, so places lag the leaderboard by at
+**hourly at :10 past during December and January**, so places lag the leaderboard by at
 most about an hour. GitHub often starts scheduled runs a few minutes late. Trigger the workflow by hand from the Actions tab for an
 immediate refresh.
 
@@ -39,10 +40,15 @@ Settings live in the `leaderboard` block of `schedule.json`:
 
 ```json
 "leaderboard": {
-  "eventId": 21880,
-  "include": ["Chalk Dirty", "Brenda Mullaney"]
+  "eventId": 22915,
+  "rosterEventId": 21880,
+  "include": ["Chalk Dirty"],
+  "exclude": ["cc-1585013"]
 }
 ```
+
+`exclude` lists entry ids to leave off the site even though their affiliate says 12th State
+(`cc-1585013` is a Kids 10-12 entry that isn't one of ours).
 
 `include` lists entries (exact leaderboard name) registered under another gym that should
 still count as ours. Ids are `cc-<participant id>` and stay stable for the season — use them
@@ -50,6 +56,13 @@ in an event's `entrants` to tag a championship heat.
 
 Places are blank until FOTC reveals a workout's scores; until then cards say
 "Awaiting scores".
+
+The championship leaderboard does not list teammates yet. Until it does, each team's
+athletes come from its Coastal Qualifier entry (`rosterEventId`), matched by **captain**:
+the qualifier team the captain was on, or if they were on two, the one in the same
+division. That holds even for teams renamed since the qualifier (Out Of My Whey is now
+30 and my body hurty). Once FOTC lists teammates on the championship leaderboard, those
+win automatically. A team whose captain can't be matched shows just the team name.
 
 Each division's **cut line** comes from the same leaderboard (`divisionAdvancingNumbers`
 on Competition Corner, e.g. top 57 advance). An entrant at or above a line gets a green ✓
@@ -161,7 +174,8 @@ A failure blocks the deploy.
   The data assumes **Week 3** (`wod34-release` / `wod34-due`).
 - The leaderboard roster differs from the gym's competitor spreadsheet: it includes
   every 12th State registration (51 at last count), not just the people on the sheet.
-- Chalk Dirty and Brenda Mullaney register under CrossFit EXP, so they're pulled in via
-  `include`.
+- For the qualifier, Chalk Dirty and Brenda Mullaney registered under CrossFit EXP and were
+  pulled in via `include`. Chalk Dirty registers under 12th State for the championship, but
+  stays in `include` so its qualifier entry still supplies its teammates.
 - "Places" compare only within a division; the standings table orders entrants by how far
   up their own division they sit.

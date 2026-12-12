@@ -153,6 +153,16 @@ describe("Road to Charleston", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass("visually-hidden");
   });
 
+  it("labels the standings as the Charleston Championship leaderboard", async () => {
+    serve(scheduleOf());
+
+    await renderApp();
+
+    await waitFor(() => expect(standingsSection()).toBeInTheDocument());
+    expect(within(standingsSection()).getByText("Championship Leaderboard")).toBeInTheDocument();
+    expect(within(standingsSection()).queryByText(/qualifier/i)).not.toBeInTheDocument();
+  });
+
   it("puts the competition's own links at the very top", async () => {
     serve(
       getMockRawSchedule({

@@ -278,6 +278,142 @@ describe("Reading places from the leaderboard", () => {
   });
 });
 
+describe("Leaving out entries that are not really ours", () => {
+  it("drops an entry whose id is in the exclude list", () => {
+    const result = buildStandings({
+      tabs: [
+        getMockRawIndividualTab({
+          athletes: [
+            getMockRawLeaderboardIndividual({ name: "Dale Quirke", ptcpID: "1585013" }),
+            getMockRawLeaderboardIndividual(),
+          ],
+        }),
+      ],
+      include: [],
+      exclude: ["cc-1585013"],
+      fetchedAt: FETCHED_AT,
+    });
+
+    expect(result.ok && result.value.individuals.map((entrant) => entrant.name)).toEqual([
+      "Jamie Fox",
+    ]);
+  });
+});
+
+describe("Filling championship teammates from the qualifier", () => {
+  const buildChampionship = (
+    tabs: readonly unknown[],
+    rosterTabs: readonly unknown[],
+  ): StandingsFile => {
+    const result = buildStandings({ tabs, rosterTabs, include: [], fetchedAt: FETCHED_AT });
+    if (!result.ok) throw new Error(result.errors.join("\n"));
+    return result.value;
+  };
+
+  const championshipTeam = (overrides?: Record<string, unknown>): unknown =>
+    getMockRawDivisionTab({
+      athletes: [
+        getMockRawLeaderboardTeam({
+          name: "Scaled and Confused",
+          ptcpID: "1700001",
+          teammates: null,
+          ...overrides,
+        }),
+      ],
+    });
+
+  it("lists a team's qualifier athletes, found by captain, while the championship lists none", () => {
+    const standings = buildChampionship([championshipTeam()], [getMockRawDivisionTab()]);
+
+    expect(standings.teams).toEqual([
+      expect.objectContaining({
+        id: "cc-1700001",
+        name: "Scaled and Confused",
+        athletes: ["Jordan Reese", "Morgan Cade"],
+      }),
+    ]);
+  });
+
+  it("picks the captain's qualifier team in the championship division when they were on two", () => {
+    const otherDivision = getMockRawDivisionTab({
+      scoringGroup: { divisionId: 147200, caption: "Team 45+ Co-Ed", team: true },
+      athletes: [
+        getMockRawLeaderboardTeam({
+          name: "Masters Squad",
+          ptcpID: "1600002",
+          teammates: [{ athleteName: "Jordan Reese" }, { athleteName: "Casey Lin" }],
+        }),
+      ],
+    });
+
+    const standings = buildChampionship(
+      [championshipTeam()],
+      [otherDivision, getMockRawDivisionTab()],
+    );
+
+    expect(standings.teams[0]?.athletes).toEqual(["Jordan Reese", "Morgan Cade"]);
+  });
+
+  const qualifierTeam = (division: string, name: string, mate: string): unknown =>
+    getMockRawDivisionTab({
+      scoringGroup: { divisionId: 147300, caption: division, team: true },
+      athletes: [
+        getMockRawLeaderboardTeam({
+          name,
+          ptcpID: name,
+          teammates: [{ athleteName: "Jordan Reese" }, { athleteName: mate }],
+        }),
+      ],
+    });
+
+  it("matches a division however its spacing differs between the two leaderboards", () => {
+    const championship = getMockRawDivisionTab({
+      scoringGroup: { divisionId: 154000, caption: "Team 55 + Co-Ed", team: true },
+      athletes: [getMockRawLeaderboardTeam({ ptcpID: "1700001", teammates: null })],
+    });
+
+    const standings = buildChampionship(
+      [championship],
+      [
+        qualifierTeam("Team 45+ Co-Ed", "Masters Squad", "Casey Lin"),
+        qualifierTeam("Team 55+ Co-Ed", "Chalk Dirty", "Pat Gray"),
+      ],
+    );
+
+    expect(standings.teams[0]?.athletes).toEqual(["Jordan Reese", "Pat Gray"]);
+  });
+
+  it("shows just the team name when the captain was on two teams in other divisions", () => {
+    const standings = buildChampionship(
+      [championshipTeam()],
+      [
+        qualifierTeam("Team 45+ Co-Ed", "Masters Squad", "Casey Lin"),
+        qualifierTeam("Team RX Co-Ed", "Rx Squad", "Pat Gray"),
+      ],
+    );
+
+    expect(standings.teams[0]?.athletes).toEqual(["Scaled and Confused"]);
+  });
+
+  it("shows just the team name when no qualifier team had the captain", () => {
+    const standings = buildChampionship(
+      [championshipTeam({ firstName: "Riley", lastName: "Hart" })],
+      [getMockRawDivisionTab()],
+    );
+
+    expect(standings.teams[0]?.athletes).toEqual(["Scaled and Confused"]);
+  });
+
+  it("uses the championship's own teammates once FOTC lists them", () => {
+    const standings = buildChampionship(
+      [championshipTeam({ teammates: [{ athleteName: "Jordan Reese" }, { athleteName: "Sam Ortiz" }] })],
+      [getMockRawDivisionTab()],
+    );
+
+    expect(standings.teams[0]?.athletes).toEqual(["Jordan Reese", "Sam Ortiz"]);
+  });
+});
+
 describe("Rejecting a leaderboard we cannot read", () => {
   it("explains which tab is malformed rather than writing a broken file", () => {
     const result = buildStandings({
@@ -305,6 +441,28 @@ describe("Reading the leaderboard settings from schedule.json", () => {
     const result = readLeaderboardConfig({ leaderboard: { eventId: 21880 } });
 
     expect(result).toEqual({ ok: true, value: { eventId: 21880, include: [] } });
+  });
+
+  it("reads the event whose teams supply teammates the leaderboard has not listed yet", () => {
+    const result = readLeaderboardConfig({
+      leaderboard: { eventId: 22915, rosterEventId: 21880, include: [] },
+    });
+
+    expect(result).toEqual({
+      ok: true,
+      value: { eventId: 22915, rosterEventId: 21880, include: [] },
+    });
+  });
+
+  it("reads the entry ids to leave out", () => {
+    const result = readLeaderboardConfig({
+      leaderboard: { eventId: 22915, exclude: ["cc-1585013"] },
+    });
+
+    expect(result).toEqual({
+      ok: true,
+      value: { eventId: 22915, include: [], exclude: ["cc-1585013"] },
+    });
   });
 
   it("explains a missing event id", () => {

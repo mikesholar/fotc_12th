@@ -16,13 +16,17 @@ export type StandingsFile = {
 
 type BuildStandingsOptions = {
   readonly tabs: readonly unknown[];
+  readonly rosterTabs?: readonly unknown[];
   readonly include: readonly string[];
+  readonly exclude?: readonly string[];
   readonly fetchedAt: string;
 };
 
 export type LeaderboardConfig = {
   readonly eventId: number;
+  readonly rosterEventId?: number;
   readonly include: readonly string[];
+  readonly exclude?: readonly string[];
 };
 
 type Unknown = Record<string, unknown>;
@@ -34,7 +38,9 @@ type LeaderboardEntry = {
   readonly name: string;
   readonly isTeam: boolean;
   readonly division: string;
+  readonly captain: string;
   readonly athletes: readonly string[];
+  readonly listsTeammates: boolean;
   readonly standing: Standing;
 };
 
@@ -121,6 +127,11 @@ const athleteResultsOf = (
   }));
 };
 
+const listsTeammates = (athlete: Unknown): boolean => {
+  const teammates = athlete["teammates"];
+  return Array.isArray(teammates) && teammates.length > 0;
+};
+
 const athletesOf = (athlete: Unknown): readonly string[] => {
   const teammates = athlete["teammates"];
   if (Array.isArray(teammates) && teammates.length > 0) {
@@ -128,6 +139,9 @@ const athletesOf = (athlete: Unknown): readonly string[] => {
   }
   return [text(athlete["name"])];
 };
+
+const captainOf = (athlete: Unknown): string =>
+  text(`${text(athlete["firstName"])} ${text(athlete["lastName"])}`);
 
 const isOurs = (athlete: Unknown, include: readonly string[]): boolean =>
   GYM_AFFILIATE.test(text(athlete["affiliate"])) || include.includes(text(athlete["name"]));
@@ -169,7 +183,9 @@ const readTab = (
         name: text(athlete["name"]),
         isTeam,
         division,
+        captain: captainOf(athlete),
         athletes: athletesOf(athlete),
+        listsTeammates: listsTeammates(athlete),
         standing: {
           place,
           fieldSize: athletes.length,
@@ -189,13 +205,47 @@ const uniqueById = (entries: readonly LeaderboardEntry[]): readonly LeaderboardE
 const byName = (a: LeaderboardEntry, b: LeaderboardEntry): number =>
   a.name.localeCompare(b.name);
 
+const sameName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+const sameDivision = (a: string, b: string): boolean =>
+  sameName(a.replace(/\s/g, ""), b.replace(/\s/g, ""));
+
+const rosterTeamFor = (
+  entry: LeaderboardEntry,
+  roster: readonly LeaderboardEntry[],
+): LeaderboardEntry | undefined => {
+  const captainsTeams = roster.filter((team) =>
+    team.athletes.some((athlete) => sameName(athlete, entry.captain)),
+  );
+  return (
+    captainsTeams.find((team) => sameDivision(team.division, entry.division)) ??
+    (captainsTeams.length === 1 ? captainsTeams[0] : undefined)
+  );
+};
+
+const withRosterAthletes = (
+  entry: LeaderboardEntry,
+  roster: readonly LeaderboardEntry[],
+): LeaderboardEntry => {
+  if (!entry.isTeam || entry.listsTeammates) return entry;
+  const rosterTeam = rosterTeamFor(entry, roster);
+  return rosterTeam === undefined ? entry : { ...entry, athletes: rosterTeam.athletes };
+};
+
 export const buildStandings = ({
   tabs,
+  rosterTabs = [],
   include,
+  exclude = [],
   fetchedAt,
 }: BuildStandingsOptions): Result<StandingsFile> => {
   const errors: string[] = [];
-  const entries = uniqueById(tabs.flatMap((tab, i) => readTab(tab, i, include, errors)));
+  const roster = rosterTabs
+    .flatMap((tab, i) => readTab(tab, i, include, errors))
+    .filter((entry) => entry.isTeam && entry.listsTeammates);
+  const entries = uniqueById(tabs.flatMap((tab, i) => readTab(tab, i, include, errors)))
+    .filter((entry) => !exclude.includes(entry.id))
+    .map((entry) => withRosterAthletes(entry, roster));
   if (errors.length > 0) return { ok: false, errors };
 
   const teams = entries
@@ -240,5 +290,11 @@ export const readLeaderboardConfig = (schedule: unknown): Result<LeaderboardConf
   const include = Array.isArray(raw["include"])
     ? raw["include"].filter((name): name is string => typeof name === "string")
     : [];
-  return { ok: true, value: { eventId, include } };
+  const exclude = Array.isArray(raw["exclude"])
+    ? raw["exclude"].filter((id): id is string => typeof id === "string")
+    : undefined;
+  const rosterEventId = raw["rosterEventId"];
+  return Number.isInteger(rosterEventId) && typeof rosterEventId === "number"
+    ? { ok: true, value: { eventId, rosterEventId, include, exclude } }
+    : { ok: true, value: { eventId, include, exclude } };
 };

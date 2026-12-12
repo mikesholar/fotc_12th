@@ -18,16 +18,28 @@ const getJson = async (url: string): Promise<unknown> => {
 
 const config = readLeaderboardConfig(JSON.parse(readFileSync(SCHEDULE_FILE, "utf-8")));
 if (!config.ok) fail(config.errors);
-const { eventId, include } = config.ok ? config.value : { eventId: 0, include: [] };
+const { eventId, rosterEventId, include, exclude } = config.ok
+  ? config.value
+  : { eventId: 0, rosterEventId: undefined, include: [], exclude: [] };
 
-const divisions = await getJson(`${API}/${eventId}`);
-const tabKeys =
-  typeof divisions === "object" && divisions !== null ? Object.keys(divisions) : [];
-if (tabKeys.length === 0) fail([`Event ${eventId} has no divisions on Competition Corner`]);
+const getTabs = async (id: number): Promise<readonly unknown[]> => {
+  const divisions = await getJson(`${API}/${id}`);
+  const tabKeys =
+    typeof divisions === "object" && divisions !== null ? Object.keys(divisions) : [];
+  if (tabKeys.length === 0) fail([`Event ${id} has no divisions on Competition Corner`]);
+  return Promise.all(tabKeys.map((key) => getJson(`${API}/${id}/tab/${key}`)));
+};
 
-const tabs = await Promise.all(tabKeys.map((key) => getJson(`${API}/${eventId}/tab/${key}`)));
+const tabs = await getTabs(eventId);
+const rosterTabs = rosterEventId === undefined ? [] : await getTabs(rosterEventId);
 
-const standings = buildStandings({ tabs, include, fetchedAt: new Date().toISOString() });
+const standings = buildStandings({
+  tabs,
+  rosterTabs,
+  include,
+  exclude,
+  fetchedAt: new Date().toISOString(),
+});
 if (!standings.ok) fail(standings.errors);
 if (standings.ok) {
   writeFileSync(STANDINGS_FILE, `${JSON.stringify(standings.value, null, 2)}\n`);

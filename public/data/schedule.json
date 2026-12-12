@@ -11,13 +11,15 @@
     },
     {
       "label": "Leaderboard",
-      "url": "https://competitioncorner.net/ff/21880/results"
+      "url": "https://competitioncorner.net/ff/22915/results"
     }
   ],
 
   "leaderboard": {
-    "eventId": 21880,
-    "include": ["Chalk Dirty", "Brenda Mullaney"]
+    "eventId": 22915,
+    "rosterEventId": 21880,
+    "include": ["Chalk Dirty"],
+    "exclude": ["cc-1585013"]
   },
 
   "events": [
@@ -100,6 +102,17 @@
       "week": 4,
       "entrants": "all",
       "notes": "Final cutoff. Leaderboard locks and Championship invites go out after review."
+    },
+    {
+      "id": "championship-workouts-release",
+      "kind": "release",
+      "title": "Championship workouts released",
+      "start": "2026-12-14T09:00:00-05:00",
+      "phase": "championship",
+      "entrants": "all",
+      "location": "Online · FOTC",
+      "notes": "FOTC posts the Charleston workouts on Dec 14. Exact time not announced yet.",
+      "link": "https://competitioncorner.net/ff/22915/results"
     },
     {
       "id": "championship",
