@@ -28,7 +28,9 @@ each workout. Until December 2026 it read the Coastal Qualifier (event `21880`);
 `eventId` back to see those results.
 
 `npm run standings` reads the leaderboard and writes `public/data/standings.json`
-(gitignored). The deploy workflow runs it before every build, and a cron re-deploys
+(gitignored). The deploy workflow runs it before the tests and the build, so a schedule
+event naming an entrant who has left the leaderboard fails the deploy instead of breaking
+the live page. A cron re-deploys
 **hourly at :10 past during December and January**, so places lag the leaderboard by at
 most about an hour. GitHub often starts scheduled runs a few minutes late. Trigger the workflow by hand from the Actions tab for an
 immediate refresh.
@@ -141,11 +143,20 @@ the leaderboard data, so a new division gets a chip automatically.
 Filtering narrows the standings, the roster and the schedule. Gym-wide events (`"entrants": "all"`)
 stay visible under every filter, since they apply to everyone.
 
-## Adding championship heat times
+## The championship weekend
 
-When FOTC publishes heats, add one event per entrant with `phase: "championship"` and
-`entrants: ["that-id"]`. They group under January automatically, and the filter starts
-doing real work — right now every event is gym-wide, so filtering looks inert.
+The schedule holds only the championship (Jan 14–17, 2027); the qualifier events were
+removed once it ended. Times come from FOTC's
+[event overview](https://fittestofthecoast.com/event-overview/) and are projections:
+Friday and Saturday individual blocks are tagged to our individuals, Saturday's team block
+to every team, and Sunday has one event per team division ending at that division's
+projected last heat, with its podium time in the notes.
+
+When FOTC publishes heat sheets, replace those blocks with one event per heat:
+`phase: "championship"` and `entrants: ["that-id"]`.
+
+Some Competition Corner division pages say "February 13–15". That's a copy-paste error on
+their side: the weekdays match January 15–17.
 
 ## Development
 
@@ -170,8 +181,6 @@ A failure blocks the deploy.
 
 ### Known assumptions and gaps
 
-- FOTC has said one qualifier week carries two scored workouts but not which one.
-  The data assumes **Week 3** (`wod34-release` / `wod34-due`).
 - The leaderboard roster differs from the gym's competitor spreadsheet: it includes
   every 12th State registration (51 at last count), not just the people on the sheet.
 - For the qualifier, Chalk Dirty and Brenda Mullaney registered under CrossFit EXP and were

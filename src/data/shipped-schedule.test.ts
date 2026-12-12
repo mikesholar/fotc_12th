@@ -6,9 +6,17 @@ import { readLeaderboardConfig } from "../standings/build-standings";
 const shipped = (): Record<string, unknown> =>
   JSON.parse(readFileSync("public/data/schedule.json", "utf-8"));
 
+const fetchedStandings = (): Record<string, unknown> =>
+  JSON.parse(readFileSync("public/data/standings.json", "utf-8"));
+
+const fetchedRoster = (): Record<string, unknown> => {
+  const { teams, individuals } = fetchedStandings();
+  return { teams, individuals };
+};
+
 describe("The schedule file we actually ship", () => {
-  it("passes the same validation the browser runs, once the leaderboard roster is added", () => {
-    const result = validateSchedule({ ...shipped(), teams: [], individuals: [] });
+  it("passes the same validation the browser runs, with the fetched leaderboard roster", () => {
+    const result = validateSchedule({ ...shipped(), ...fetchedRoster() });
 
     if (!result.ok) {
       throw new Error(`public/data/schedule.json is invalid:\n  ${result.errors.join("\n  ")}`);

@@ -28,9 +28,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
       - name: Fetch leaderboard standings
         run: npm run standings
+      - run: npm test
       - run: npx vite build
       - name: Make deep links survive
         run: cp dist/index.html dist/404.html

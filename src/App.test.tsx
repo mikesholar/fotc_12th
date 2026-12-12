@@ -163,6 +163,17 @@ describe("Road to Charleston", () => {
     expect(within(standingsSection()).queryByText(/qualifier/i)).not.toBeInTheDocument();
   });
 
+  it("introduces the schedule as the championship weekend, not the qualifier", async () => {
+    serve(scheduleOf());
+
+    await renderApp();
+
+    await waitFor(() => expect(board()).toBeInTheDocument());
+    expect(within(board()).getByText(/individuals compete friday and saturday/i)).toBeInTheDocument();
+    expect(within(board()).getByText(/teams compete saturday and sunday/i)).toBeInTheDocument();
+    expect(within(board()).queryByText(/four weeks/i)).not.toBeInTheDocument();
+  });
+
   it("puts the competition's own links at the very top", async () => {
     serve(
       getMockRawSchedule({

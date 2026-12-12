@@ -3,7 +3,6 @@
     "name": "12th State CrossFit",
     "location": "Summerville, SC"
   },
-
   "links": [
     {
       "label": "Rulebook",
@@ -14,95 +13,17 @@
       "url": "https://competitioncorner.net/ff/22915/results"
     }
   ],
-
   "leaderboard": {
     "eventId": 22915,
     "rosterEventId": 21880,
-    "include": ["Chalk Dirty"],
-    "exclude": ["cc-1585013"]
+    "include": [
+      "Chalk Dirty"
+    ],
+    "exclude": [
+      "cc-1585013"
+    ]
   },
-
   "events": [
-    {
-      "id": "wod1-release",
-      "kind": "release",
-      "title": "Workout 1 released",
-      "start": "2026-10-01T19:00:00-04:00",
-      "phase": "qualifier",
-      "week": 1,
-      "entrants": "all",
-      "location": "Online · FOTC YouTube",
-      "notes": "Qualifier opens. Announced on the FOTC live stream from the host gym."
-    },
-    {
-      "id": "wod1-due",
-      "kind": "due",
-      "title": "Workout 1 scores due",
-      "start": "2026-10-07T21:00:00-04:00",
-      "phase": "qualifier",
-      "week": 1,
-      "entrants": "all",
-      "notes": "Submit on Competition Corner before the cutoff. Video required for top-tier divisions."
-    },
-    {
-      "id": "wod2-release",
-      "kind": "release",
-      "title": "Workout 2 released",
-      "start": "2026-10-08T19:00:00-04:00",
-      "phase": "qualifier",
-      "week": 2,
-      "entrants": "all",
-      "location": "Online · FOTC YouTube"
-    },
-    {
-      "id": "wod2-due",
-      "kind": "due",
-      "title": "Workout 2 scores due",
-      "start": "2026-10-14T21:00:00-04:00",
-      "phase": "qualifier",
-      "week": 2,
-      "entrants": "all"
-    },
-    {
-      "id": "wod34-release",
-      "kind": "release",
-      "title": "Workouts 3 & 4 released",
-      "start": "2026-10-15T19:00:00-04:00",
-      "phase": "qualifier",
-      "week": 3,
-      "entrants": "all",
-      "location": "Online · FOTC YouTube",
-      "notes": "Assumed double-score week — FOTC has confirmed one week carries two workouts but has not said which. Update if they announce otherwise."
-    },
-    {
-      "id": "wod34-due",
-      "kind": "due",
-      "title": "Workouts 3 & 4 scores due",
-      "start": "2026-10-21T21:00:00-04:00",
-      "phase": "qualifier",
-      "week": 3,
-      "entrants": "all"
-    },
-    {
-      "id": "wod5-release",
-      "kind": "release",
-      "title": "Workout 5 released",
-      "start": "2026-10-22T19:00:00-04:00",
-      "phase": "qualifier",
-      "week": 4,
-      "entrants": "all",
-      "location": "Online · FOTC YouTube"
-    },
-    {
-      "id": "wod5-due",
-      "kind": "due",
-      "title": "Workout 5 scores due — qualifier closes",
-      "start": "2026-10-28T21:00:00-04:00",
-      "phase": "qualifier",
-      "week": 4,
-      "entrants": "all",
-      "notes": "Final cutoff. Leaderboard locks and Championship invites go out after review."
-    },
     {
       "id": "championship-workouts-release",
       "kind": "release",
@@ -111,19 +32,197 @@
       "phase": "championship",
       "entrants": "all",
       "location": "Online · FOTC",
-      "notes": "FOTC posts the Charleston workouts on Dec 14. Exact time not announced yet.",
+      "notes": "All five events are posted before the weekend. Exact release time not announced yet.",
+      "link": "https://fittestofthecoast.com/event-overview/"
+    },
+    {
+      "id": "early-check-in",
+      "kind": "milestone",
+      "title": "Early athlete check-in",
+      "start": "2027-01-14T15:00:00-05:00",
+      "end": "2027-01-14T19:00:00-05:00",
+      "phase": "championship",
+      "entrants": "all",
+      "location": "N. Charleston Convention Center",
+      "notes": "Optional. No check-in on Sunday, so teams must check in Thursday, Friday or Saturday."
+    },
+    {
+      "id": "friday-check-in",
+      "kind": "milestone",
+      "title": "Athlete check-in",
+      "start": "2027-01-15T10:00:00-05:00",
+      "end": "2027-01-15T17:00:00-05:00",
+      "phase": "championship",
+      "entrants": "all",
+      "location": "N. Charleston Convention Center",
+      "notes": "Doors open 7:30 AM."
+    },
+    {
+      "id": "friday-individuals",
+      "kind": "comp",
+      "title": "Individual workouts — day 1",
+      "start": "2027-01-15T08:40:00-05:00",
+      "end": "2027-01-15T20:26:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1579665"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Individual divisions open the weekend. Heat times come with the heat sheets.",
       "link": "https://competitioncorner.net/ff/22915/results"
     },
     {
-      "id": "championship",
+      "id": "saturday-individuals",
       "kind": "comp",
-      "title": "FOTC Championship — Charleston Convention Center",
-      "start": "2027-01-15T08:00:00-05:00",
-      "end": "2027-01-17T18:00:00-05:00",
+      "title": "Individual workouts — day 2",
+      "start": "2027-01-16T07:45:00-05:00",
+      "end": "2027-01-16T10:51:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1579665"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Novice Women's last heat ends about 10:51 AM. Podium 11:45 AM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "saturday-check-in",
+      "kind": "milestone",
+      "title": "Athlete check-in",
+      "start": "2027-01-16T10:00:00-05:00",
+      "end": "2027-01-16T16:00:00-05:00",
       "phase": "championship",
       "entrants": "all",
-      "location": "North Charleston, SC",
-      "notes": "Heat times, lane assignments and event order publish closer to the date. Add one event per entrant here once they do."
+      "location": "N. Charleston Convention Center",
+      "notes": "Last chance for teams to check in."
+    },
+    {
+      "id": "saturday-teams",
+      "kind": "comp",
+      "title": "Team workouts — day 1",
+      "start": "2027-01-16T13:40:00-05:00",
+      "end": "2027-01-16T20:15:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1578345",
+        "cc-1582506",
+        "cc-1579788",
+        "cc-1579166",
+        "cc-1581791",
+        "cc-1583580",
+        "cc-1589957",
+        "cc-1581098",
+        "cc-1580488",
+        "cc-1581466",
+        "cc-1579120",
+        "cc-1585823"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Two-person teams start in the afternoon.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-45plus-men",
+      "kind": "comp",
+      "title": "Team 45+ Men — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T14:12:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1578345"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 2:12 PM. Podium 3:00 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-35plus-coed",
+      "kind": "comp",
+      "title": "Team 35+ Co-Ed — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T15:04:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1582506"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 3:04 PM. Podium 3:45 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-int-women",
+      "kind": "comp",
+      "title": "Team Intermediate Women — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T15:11:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1579788",
+        "cc-1579166",
+        "cc-1581791"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 3:11 PM. Podium 3:55 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-int-men",
+      "kind": "comp",
+      "title": "Team Intermediate Men — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T15:12:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1583580",
+        "cc-1589957"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 3:12 PM. Podium 4:00 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-int-coed",
+      "kind": "comp",
+      "title": "Team Intermediate Co-Ed — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T15:55:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1581098",
+        "cc-1580488"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 3:55 PM. Podium 4:30 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-55plus-coed",
+      "kind": "comp",
+      "title": "Team 55+ Co-Ed — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T16:12:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1581466"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 4:12 PM. Podium 4:55 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-novice-coed",
+      "kind": "comp",
+      "title": "Team Novice Co-Ed — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T17:03:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1579120",
+        "cc-1585823"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 5:03 PM. Podium 5:15 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
     }
   ]
 }

@@ -19,8 +19,10 @@ export const ScheduleBoard = ({ events, entrants, timeZone }: ScheduleBoardProps
       <div className="section__head">
         <h2>The Schedule</h2>
         <p>
-          Five scored workouts over four weeks. The coloured edge tells you what it is at a
-          glance — cyan for a workout drop, coral for a deadline, white for the competition floor.
+          Three days in North Charleston. Individuals compete Friday and Saturday, teams compete
+          Saturday and Sunday. Times are FOTC&apos;s projections until heat sheets come out. The
+          coloured edge tells you what it is at a glance — cyan for a workout drop, white for the
+          competition floor, grey for everything else.
         </p>
       </div>
 
