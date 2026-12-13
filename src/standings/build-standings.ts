@@ -149,7 +149,7 @@ const isOurs = (athlete: Unknown, include: readonly string[]): boolean =>
 const readTab = (
   raw: unknown,
   index: number,
-  include: readonly string[],
+  isWanted: (athlete: Unknown) => boolean,
   errors: string[],
 ): readonly LeaderboardEntry[] => {
   const group = isObject(raw) ? raw["scoringGroup"] : undefined;
@@ -172,7 +172,7 @@ const readTab = (
 
   return athletes
     .filter(isObject)
-    .filter((athlete) => isOurs(athlete, include))
+    .filter(isWanted)
     .map((athlete) => {
       const place = leadingNumber(athlete["place"]);
       const teamWorkouts = workouts.map((workout) =>
@@ -241,9 +241,11 @@ export const buildStandings = ({
 }: BuildStandingsOptions): Result<StandingsFile> => {
   const errors: string[] = [];
   const roster = rosterTabs
-    .flatMap((tab, i) => readTab(tab, i, include, errors))
+    .flatMap((tab, i) => readTab(tab, i, () => true, errors))
     .filter((entry) => entry.isTeam && entry.listsTeammates);
-  const entries = uniqueById(tabs.flatMap((tab, i) => readTab(tab, i, include, errors)))
+  const entries = uniqueById(
+    tabs.flatMap((tab, i) => readTab(tab, i, (athlete) => isOurs(athlete, include), errors)),
+  )
     .filter((entry) => !exclude.includes(entry.id))
     .map((entry) => withRosterAthletes(entry, roster));
   if (errors.length > 0) return { ok: false, errors };

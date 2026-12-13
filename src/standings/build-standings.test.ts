@@ -395,6 +395,22 @@ describe("Filling championship teammates from the qualifier", () => {
     expect(standings.teams[0]?.athletes).toEqual(["Scaled and Confused"]);
   });
 
+  it("finds the captain's qualifier team even when it was listed under another gym", () => {
+    const qualifier = getMockRawDivisionTab({
+      athletes: [
+        getMockRawLeaderboardTeam({
+          name: "TikTok and Tick Tock",
+          affiliate: "THE PIGNATIELLO METHOD",
+          teammates: [{ athleteName: "Jordan Reese" }, { athleteName: "Addison Woosley" }],
+        }),
+      ],
+    });
+
+    const standings = buildChampionship([championshipTeam()], [qualifier]);
+
+    expect(standings.teams[0]?.athletes).toEqual(["Jordan Reese", "Addison Woosley"]);
+  });
+
   it("shows just the team name when no qualifier team had the captain", () => {
     const standings = buildChampionship(
       [championshipTeam({ firstName: "Riley", lastName: "Hart" })],
