@@ -115,7 +115,8 @@
         "cc-1580488",
         "cc-1581466",
         "cc-1579120",
-        "cc-1585823"
+        "cc-1585823",
+        "cc-1578223"
       ],
       "location": "N. Charleston Convention Center",
       "notes": "Two-person teams start in the afternoon.",
@@ -133,6 +134,20 @@
       ],
       "location": "N. Charleston Convention Center",
       "notes": "Last heat ends about 2:12 PM. Podium 3:00 PM. Doors open 7:00 AM.",
+      "link": "https://competitioncorner.net/ff/22915/results"
+    },
+    {
+      "id": "sunday-rx-coed",
+      "kind": "comp",
+      "title": "Team RX Co-Ed — day 2",
+      "start": "2027-01-17T07:45:00-05:00",
+      "end": "2027-01-17T14:47:00-05:00",
+      "phase": "championship",
+      "entrants": [
+        "cc-1578223"
+      ],
+      "location": "N. Charleston Convention Center",
+      "notes": "Last heat ends about 2:47 PM. Podium 3:30 PM. Doors open 7:00 AM.",
       "link": "https://competitioncorner.net/ff/22915/results"
     },
     {
