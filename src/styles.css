@@ -1051,8 +1051,17 @@ code {
   color: var(--muted-2);
   cursor: pointer;
 }
-.standings__toggle:hover,
-.standings__toggle:focus-visible {
+.standings__name--button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.standings__name--button:hover .standings__toggle,
+.standings__name--button:focus-visible .standings__toggle {
   border-color: var(--tc, var(--coral));
   color: var(--text);
   outline: none;
@@ -1060,7 +1069,10 @@ code {
 .standings__toggle svg {
   transition: transform 0.15s ease;
 }
-.standings__toggle[aria-expanded="true"] svg {
+.standings__name--button:focus-visible {
+  outline: none;
+}
+.standings__name--button[aria-expanded="true"] .standings__toggle svg {
   transform: rotate(180deg);
 }
 .standings__athlete td {

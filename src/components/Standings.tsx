@@ -89,6 +89,14 @@ const SortableHeading = ({
   </th>
 );
 
+const athletesOf = (entrant: RankedEntrant): readonly AthleteResult[] => {
+  const results = entrant.standing?.athleteResults ?? [];
+  if (results.length > 0) return results;
+  return (entrant.athletes ?? [])
+    .filter((name) => name !== entrant.name)
+    .map((name) => ({ name, workouts: [] }));
+};
+
 const emptyMessage = (query: string): string =>
   query.trim() === "" ? "Nobody matches this filter." : `No one matches “${query.trim()}”.`;
 
@@ -152,23 +160,23 @@ export const Standings = ({ entrants, updatedAt, timeZone }: StandingsProps) => 
             </thead>
             <tbody>
               {ranked.map((entrant) => {
-                const athletes = entrant.standing?.athleteResults ?? [];
+                const athletes = athletesOf(entrant);
                 const expanded = athletes.length > 0 && isExpanded(entrant);
                 return (
                   <Fragment key={entrant.id}>
                     <tr aria-label={entrant.name} style={{ ["--tc" as string]: entrant.color }}>
                       <td>
-                        <span className="standings__name">
-                          {entrant.name}
-                          {athletes.length > 0 && (
-                            <button
-                              type="button"
-                              className="standings__toggle"
-                              aria-expanded={expanded}
-                              aria-label={`Show athletes for ${entrant.name}`}
-                              onClick={() => toggle(entrant)}
-                            >
-                              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                        {athletes.length > 0 ? (
+                          <button
+                            type="button"
+                            className="standings__name standings__name--button"
+                            aria-expanded={expanded}
+                            aria-label={`Show athletes for ${entrant.name}`}
+                            onClick={() => toggle(entrant)}
+                          >
+                            {entrant.name}
+                            <span className="standings__toggle" aria-hidden="true">
+                              <svg viewBox="0 0 12 12" width="12" height="12">
                                 <path
                                   d="M2 4.5 6 8.5 10 4.5"
                                   fill="none"
@@ -176,9 +184,11 @@ export const Standings = ({ entrants, updatedAt, timeZone }: StandingsProps) => 
                                   strokeWidth="2"
                                 />
                               </svg>
-                            </button>
-                          )}
-                        </span>
+                            </span>
+                          </button>
+                        ) : (
+                          <span className="standings__name">{entrant.name}</span>
+                        )}
                         <span className="standings__div">{entrant.division}</span>
                       </td>
                       <td className="standings__place">

@@ -544,6 +544,54 @@ describe("Road to Charleston", () => {
     expect(within(sam).getByText("102")).toBeInTheDocument();
   });
 
+  it("lists a team's members from the dropdown before any scores are in", async () => {
+    serveRanked();
+    await renderApp();
+    await waitFor(() => expect(standingsSection()).toBeInTheDocument());
+    const toggle = within(standingsSection()).getByRole("button", {
+      name: /show athletes for battery brothers/i,
+    });
+
+    await userEvent.click(toggle);
+
+    expect(within(standingsSection()).getByRole("row", { name: "Tyler Knox" })).toBeInTheDocument();
+    expect(within(standingsSection()).getByRole("row", { name: "Devon Pryor" })).toBeInTheDocument();
+  });
+
+  it("opens a team's members by clicking the team's name", async () => {
+    serveRanked();
+    await renderApp();
+    await waitFor(() => expect(standingsSection()).toBeInTheDocument());
+    const row = within(standingsSection()).getByRole("row", { name: "Battery Brothers" });
+
+    await userEvent.click(within(row).getByText("Battery Brothers"));
+
+    expect(within(standingsSection()).getByRole("row", { name: "Tyler Knox" })).toBeInTheDocument();
+  });
+
+  it("gives a team no arrow while its members are still unknown", async () => {
+    serveFiles({
+      "schedule.json": getMockRawSchedule({ events: [] }),
+      "standings.json": {
+        updatedAt: "2026-10-08T16:00:00.000Z",
+        teams: [
+          getMockRawTeam({
+            id: "tiktok",
+            name: "TikTok and Tick Tock",
+            athletes: ["TikTok and Tick Tock"],
+            standing: standingOf(undefined, 20),
+          }),
+        ],
+        individuals: [],
+      },
+    });
+    await renderApp();
+    await waitFor(() => expect(standingsSection()).toBeInTheDocument());
+
+    const row = within(standingsSection()).getByRole("row", { name: "TikTok and Tick Tock" });
+    expect(within(row).queryByRole("button")).not.toBeInTheDocument();
+  });
+
   it("collapses a team's athletes again with the same arrow", async () => {
     serveRanked();
     await renderApp();
